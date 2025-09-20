@@ -1,95 +1,66 @@
-# Frontend Projeto Jacto
+# Projeto Jacto - Dashboard Agrícola
 
-Frontend React com TypeScript para consumir a API de dados agrícolas do Projeto Jacto.
+## Visão Geral
 
-## Funcionalidades
+Sistema de dashboard para visualização de dados agrícolas por estado e produto, desenvolvido com .NET 8 e React.
 
-- ✅ Consumir a API `/dados` da aplicação .NET
-- ✅ Exibir dados em uma tabela responsiva
-- ✅ Exibir gráfico de barras com quantidade por estado
-- ✅ Interface moderna e responsiva
-- ✅ Tratamento de erros e loading states
+## Tecnologias
 
-## Tecnologias Utilizadas
+### Backend
+- .NET 8
+- Minimal APIs
+- Swagger/OpenAPI
 
-- **React 18** com TypeScript
-- **Axios** para requisições HTTP
-- **Recharts** para gráficos
-- **CSS3** com design responsivo
-
-## Como Executar
-
-### Pré-requisitos
-
-1. Node.js (versão 16 ou superior)
-2. A API .NET rodando na porta 7000 (HTTPS)
-
-### Instalação e Execução
-
-1. Instalar dependências:
-```bash
-npm install
-```
-
-2. Iniciar o servidor de desenvolvimento:
-```bash
-npm start
-```
-
-3. Acessar no navegador: `http://localhost:3000`
-
-### Executar a API .NET
-
-Certifique-se de que a API .NET está rodando:
-
-```bash
-cd ../ProjetoJacto
-dotnet run
-```
-
-A API estará disponível em `https://localhost:7000`
+### Frontend
+- React 19
+- TypeScript
+- Recharts
+- Axios
 
 ## Estrutura do Projeto
 
 ```
-src/
-├── components/
-│   ├── DadosTable.tsx      # Componente da tabela
-│   └── GraficoBarras.tsx   # Componente do gráfico
-├── services/
-│   └── api.ts              # Serviço para consumir a API
-├── types/
-│   └── DadosAgricolas.ts   # Tipos TypeScript
-├── App.tsx                 # Componente principal
-├── App.css                 # Estilos da aplicação
-└── index.tsx               # Ponto de entrada
+ProjetoJacto/
+├── ProjetoJacto/          # API .NET
+│   ├── Application/       # Serviços e DTOs
+│   ├── Domain/           # Entidades e Interfaces
+│   ├── Infra/            # Repositórios e Dados
+│   └── Presentation/     # Endpoints
+└── FrontEndProjetoJacto/ # Frontend React
+    ├── src/
+    │   ├── components/   # Componentes React
+    │   ├── services/     # Serviços de API
+    │   └── types/        # Tipos TypeScript
 ```
 
-## Configuração da API
+## Como Executar
 
-A API .NET foi configurada com CORS para permitir requisições do frontend React. A configuração permite:
+### 1. API Backend
+```bash
+cd ProjetoJacto
+dotnet run
+```
+API disponível em: `http://localhost:5254`
 
-- Origem: `http://localhost:3000`
-- Métodos: Todos
-- Headers: Todos
+### 2. Frontend
+```bash
+cd FrontEndProjetoJacto
+npm install
+npm start
+```
+Frontend disponível em: `http://localhost:3000`
 
-## Dados Exibidos
+## Funcionalidades
 
-O frontend consome o endpoint `/dados` que retorna dados agrícolas com:
-
-- **Estado**: Estado brasileiro (SP, PR, RS, etc.)
-- **Produto**: Tipo de produto agrícola
-- **Quantidade**: Quantidade produzida
-
-### Visualizações
-
-1. **Gráfico de Barras**: Mostra a quantidade total por estado
-2. **Tabela**: Lista todos os dados com estado, produto e quantidade
+- Visualização de dados agrícolas por estado
+- Gráfico de barras interativo
+- Tabela de dados ordenada
+- Design responsivo
 
 ## Desenvolvimento
 
-Para fazer alterações:
+Para desenvolvimento local, certifique-se de que ambas as aplicações estejam rodando simultaneamente.
 
-1. Modifique os arquivos em `src/`
-2. O servidor de desenvolvimento recarregará automaticamente
-3. Para build de produção: `npm run build`
+## Licença
+
+Projeto desenvolvido para fins acadêmicos.
