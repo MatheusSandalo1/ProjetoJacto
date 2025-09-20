@@ -11,10 +11,20 @@ namespace ProjetoJacto.Presentation.Endpoints
         {
             app.MapGet("/dados", async ([FromServices] IDadosServices service) =>
             {
-                var dados = await service.ObterDadosAgricolasAsync();
-                return Results.Ok(dados);
+                try
+                {
+                    Console.WriteLine("Endpoint /dados chamado");
+                    var dados = await service.ObterDadosAgricolasAsync();
+                    Console.WriteLine($"Retornando {dados.Count()} registros");
+                    return Results.Ok(dados);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"Erro no endpoint /dados: {ex.Message}");
+                    return Results.Problem($"Erro interno: {ex.Message}");
+                }
             });
-        }
+        }   
     }
 
 }
